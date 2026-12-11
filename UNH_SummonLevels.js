@@ -167,7 +167,7 @@ DataManager.processUnhSkillSummonIdNotetags = function(group) {
         isSmn = true;
       }
     }
-    UNH_SummonLevels.SkillIsSummon[groupKey][n] = true;
+    UNH_SummonLevels.SkillIsSummon[groupKey][n] = isSmn;
     UNH_SummonLevels.SkillSummonIdGet[groupKey][n] = new Function('action', 'const item = action.item();\nconst user = action.subject();\nreturn (' + unhSummonId + ');');
   }
 };
@@ -182,10 +182,14 @@ UNH_SummonLevels.hasPlugin = function(name) {
 };
 
 Game_BattlerBase.prototype.summons = function() {
-  let id = ((this.isActor()) ? (this.actorId()) : (this.enemyId));
-  let groupKey = ((this.isActor()) ? ('Actor') : ('Enemy'));
-  return UNH_SummonLevels.SummonGroups[groupKey][id].map(function(id) {
-    return $gameActors.actor(id);
+  const id = ((this.isActor()) ? (this.actorId()) : (this.enemyId()));
+  const groupKey = ((this.isActor()) ? ('Actor') : ('Enemy'));
+  const index = this.index();
+  return UNH_SummonLevels.SummonGroups[groupKey][id].map(function(smId) {
+    const actor = $gameActors.actor(smId);
+    actor._unhSummonIndex = index;
+    actor._unhSummonTeam = groupKey;
+    return actor;
   });
   /*return $gameActors.data().filter(function(actor) {
     if (!actor) return false;
@@ -250,6 +254,18 @@ Game_BattlerBase.prototype.summons = function() {
   return summons;
 };*/
 
+Game_BattlerBase.prototype.summoner = function() {
+  const index = this._unhSummonIndex || 0;
+  const groupKey = this._unhSummonTeam || '';
+  if (groupKey === 'Actor') {
+    return $gameParty.members()[index];
+  } else if (groupKey === 'Enemy') {
+    return $gameTroop.members()[index];
+  } else {
+    return this;
+  }
+};
+
 UNH_SummonLevels.BattleManager_startAction = BattleManager.startAction;
 BattleManager.startAction = function() {
   const action = this._action;
@@ -261,6 +277,8 @@ Game_Action.prototype.unhSummonCalcLevel = function(actorId) {
   const item = this.item();
   if (UNH_SummonLevels.SkillIsSummon[item.groupKey][item.id]) {
     const user = this.subject();
+    const index = user.index();
+    const groupKey = ((user.isActor()) ? ('Actor') : ('Enemy'));
     const defSmnId = UNH_SummonLevels.SkillSummonIdGet[item.groupKey][item.id](this);
     const summons = user.summons();
     const actors = $gameActors.data();
@@ -274,9 +292,13 @@ Game_Action.prototype.unhSummonCalcLevel = function(actorId) {
     const level = user.unhLevel(maxLevel);
     if (actorId > 0) {
       const summon = $gameActors.actor(actorId);
+      summon._unhSummonIndex = index;
+      summon._unhSummonTeam = groupKey;
       if (summons.includes(summon)) summon.changeExp(summon.expForLevel(level), false);
     } else {
       for (const summon of user.summons()) {
+        summon._unhSummonIndex = index;
+        summon._unhSummonTeam = groupKey;
         if (summon.level === level) continue;
         summon.changeExp(summon.expForLevel(level), false);
       }

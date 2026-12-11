@@ -145,6 +145,10 @@ DataManager.unhInitGroupTags = function(group) {
   for (let n = 1; n < group.length; n++) {
     obj = group[n];
     obj.groupKey = groupKey;
+    if (!UNH_MiscFunc.tagFuncs.Action[groupKey]) UNH_MiscFunc.tagFuncs.Action[groupKey] = {};
+    if (!UNH_MiscFunc.tagFuncs.User[groupKey]) UNH_MiscFunc.tagFuncs.User[groupKey] = {};
+    if (!UNH_MiscFunc.tagFuncs.Target[groupKey]) UNH_MiscFunc.tagFuncs.Target[groupKey] = {};
+    if (!UNH_MiscFunc.tagFuncs.State[groupKey]) UNH_MiscFunc.tagFuncs.State[groupKey] = {};
     UNH_MiscFunc.metadataToFunc(obj);
   }
 };
@@ -534,7 +538,7 @@ UNH_MiscFunc.stateTagRate = function(user, note) {
   }, base);
 };
 
-UNH_MiscFunc.setFieldSwitches = function(firstSwitchId, tagArray) {
+UNH_MiscFunc.setFieldSwitches = function(firstSwitchId, tagArray, needAlive) {
   if (isNaN(firstSwitchId)) return;
   if (!Array.isArray(tagArray)) return;
   tagArray = tagArray.filter(function(tag) {
@@ -542,8 +546,9 @@ UNH_MiscFunc.setFieldSwitches = function(firstSwitchId, tagArray) {
   });
   if (tagArray.length <= 0) return;
   firstSwitchId = Number(firstSwitchId);
+  const party = ((!!needAlive) ? ($gameParty.aliveMembers()) : ($gameParty.members()));
   tagArray.forEach(function(tag, dex) {
-    const hasPassive = $gameParty.some(function(member) {
+    const hasPassive = party.some(function(member) {
       return UNH_MiscFunc.isStateTagged(member, tag);
     });
     $gameSwitches.setValue(firstSwitchId + dex, hasPassive);

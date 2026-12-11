@@ -1115,6 +1115,7 @@ Game_Action.prototype.physParry = function(target) {
   }
   const states = target.states();
   let prry;
+  let hasWpnPry = false;
   for (const weapon of weapons) {
     if (!!weapon) {
       if (!!UNH_MiscFunc.tagFuncs.Target[weapon.groupKey][weapon.id][note1]) {
@@ -1122,14 +1123,22 @@ Game_Action.prototype.physParry = function(target) {
         if (isNaN(prry)) {
           if (!weapon.meta) continue;
           if (weapon.meta[note1] === undefined) continue;
-          wpnPry.push(eval(weapon.meta[note1]));
+          const parryChance = eval(weapon.meta[note1]);
+          if (isNaN(parryChance)) continue;
+          wpnPry.push(parryChance);
+          if (parryChance > 0) hasWpnPry = true;
         } else {
-          wpnPry.push(Number(prry));
+          const parryChance = Number(prry);
+          wpnPry.push(parryChance);
+          if (parryChance > 0) hasWpnPry = true;
         }
       } else {
         if (!weapon.meta) continue;
         if (weapon.meta[note1] === undefined) continue;
-        wpnPry.push(eval(weapon.meta[note1]));
+        const parryChance = eval(weapon.meta[note1]);
+        if (isNaN(parryChance)) continue;
+        wpnPry.push(parryChance);
+        if (parryChance > 0) hasWpnPry = true;
       }
     }
   }
@@ -1140,14 +1149,22 @@ Game_Action.prototype.physParry = function(target) {
         if (isNaN(prry)) {
           if (!state.meta) continue;
           if (state.meta[note1] === undefined) continue;
-          wpnPry.push(eval(state.meta[note1]));
+          const parryChance = eval(state.meta[note1]);
+          if (isNaN(parryChance)) continue;
+          if (parryChance <= 0 && hasWpnPry) continue;
+          wpnPry.push(parryChance);
         } else {
+          if (isNaN(prry)) continue;
+          if (prry <= 0 && hasWpnPry) continue;
           wpnPry.push(Number(prry));
         }
       } else {
         if (!state.meta) continue;
         if (state.meta[note1] === undefined) continue;
-        wpnPry.push(eval(state.meta[note1]));
+        const parryChance = eval(state.meta[note1]);
+        if (isNaN(parryChance)) continue;
+        if (parryChance <= 0 && hasWpnPry) continue;
+        wpnPry.push(parryChance);
       }
     }
   }
@@ -1194,6 +1211,7 @@ Game_Action.prototype.magParry = function(target) {
   }
   const states = target.states();
   let prry;
+  let hasWpnPry = false;
   for (const weapon of weapons) {
     if (!!weapon) {
       if (!!UNH_MiscFunc.tagFuncs.Target[weapon.groupKey][weapon.id][note1]) {
@@ -1201,14 +1219,22 @@ Game_Action.prototype.magParry = function(target) {
         if (isNaN(prry)) {
           if (!weapon.meta) continue;
           if (weapon.meta[note1] === undefined) continue;
-          wpnPry.push(eval(weapon.meta[note1]));
+          const parryChance = eval(weapon.meta[note1]);
+          if (isNaN(parryChance)) continue;
+          wpnPry.push(parryChance);
+          if (parryChance > 0) hasWpnPry = true;
         } else {
-          wpnPry.push(Number(prry));
+          const parryChance = Number(prry);
+          wpnPry.push(parryChance);
+          if (parryChance > 0) hasWpnPry = true;
         }
       } else {
         if (!weapon.meta) continue;
         if (weapon.meta[note1] === undefined) continue;
-        wpnPry.push(eval(weapon.meta[note1]));
+        const parryChance = eval(weapon.meta[note1]);
+        if (isNaN(parryChance)) continue;
+        wpnPry.push(parryChance);
+        if (parryChance > 0) hasWpnPry = true;
       }
     }
   }
@@ -1219,14 +1245,22 @@ Game_Action.prototype.magParry = function(target) {
         if (isNaN(prry)) {
           if (!state.meta) continue;
           if (state.meta[note1] === undefined) continue;
-          wpnPry.push(eval(state.meta[note1]));
+          const parryChance = eval(state.meta[note1]);
+          if (isNaN(parryChance)) continue;
+          if (parryChance <= 0 && hasWpnPry) continue;
+          wpnPry.push(parryChance);
         } else {
+          if (isNaN(prry)) continue;
+          if (prry <= 0 && hasWpnPry) continue;
           wpnPry.push(Number(prry));
         }
       } else {
         if (!state.meta) continue;
         if (state.meta[note1] === undefined) continue;
-        wpnPry.push(eval(state.meta[note1]));
+        const parryChance = eval(state.meta[note1]);
+        if (isNaN(parryChance)) continue;
+        if (parryChance <= 0 && hasWpnPry) continue;
+        wpnPry.push(parryChance);
       }
     }
   }

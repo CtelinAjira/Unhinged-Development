@@ -48,12 +48,12 @@ UNH_ItemEffectAddStateOverride.Action_itemEffectAddState = Game_Action.prototype
 Game_Action.prototype.itemEffectAddState = function(target, effect) {
   let isKill = false;
   if (UNH_ItemEffectAddStateOverride.BeforeCode) {
-    isKill = isUNH_ItemEffectAddStateOverride.BeforeFunc(this, target, effect);
+    isKill = UNH_ItemEffectAddStateOverride.BeforeFunc(this, target, effect);
   }
   if (!isKill) {
     UNH_ItemEffectAddStateOverride.Action_itemEffectAddState.call(this, target, effect);
   }
   if (UNH_ItemEffectAddStateOverride.AfterCode) {
-    isUNH_ItemEffectAddStateOverride.AfterFunc(this, target, effect);
+    UNH_ItemEffectAddStateOverride.AfterFunc(this, target, effect);
   }
 };

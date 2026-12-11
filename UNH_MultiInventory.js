@@ -9,7 +9,7 @@ var Imported = Imported || {};
  /*:
  * @target MZ
  * @orderAfter VisuMZ_0_CoreEngine
- * @plugindesc [RPG Maker MZ] [Version 1.00] [Unhinged] [MultiInventory]
+ * @plugindesc [RPG Maker MZ] [Version 1.01] [Unhinged] [MultiInventory]
  * @author Unhinged Developer
  *
  * @param InitInv
@@ -30,7 +30,7 @@ var Imported = Imported || {};
  * 
  * @arg SlotID
  * @text Slot ID
- * @desc Store in this party ID
+ * @desc Store in this party ID (zero-indexed)
  * @type number
  * @min 0
  * @default 0
@@ -49,7 +49,7 @@ var Imported = Imported || {};
  * 
  * @arg SlotID
  * @text Slot ID
- * @desc Load from this party ID
+ * @desc Load from this party ID (zero-indexed)
  * @type number
  * @min 0
  * @default 0
@@ -68,7 +68,7 @@ var Imported = Imported || {};
  * 
  * @arg SlotID
  * @text Slot ID
- * @desc Reset at this party ID
+ * @desc Reset at this party ID (zero-indexed)
  * @type number
  * @min 0
  * @default 0
@@ -83,24 +83,36 @@ var Imported = Imported || {};
  * can store and load any number of separate inventories, load them back on the 
  * fly, or even merge them!
  * 
- * Just be warned: item maximums are respected when merging inventories.
+ * Just be warned: item maxima are respected when merging inventories.
  */
 /*~struct~Inventory:
  *
+ * @param Name
+ * @text Name
+ * @desc For user convenience only
+ * @type string
+ *
  * @param Items
  * @text Items
+ * @desc The items in this inventory
  * @type struct<ItemObj>[]
+ * @default []
  *
  * @param Weapons
  * @text Weapons
+ * @desc The weapons in this inventory
  * @type struct<WeaponObj>[]
+ * @default []
  *
  * @param Armors
  * @text Armors
+ * @desc The armors in this inventory
  * @type struct<ArmorObj>[]
+ * @default []
  *
  * @param Gold
  * @text Currency
+ * @desc The amount of gold in this inventory
  * @type number
  * @default 0
  * @min 0
@@ -110,6 +122,8 @@ var Imported = Imported || {};
  * @param ItemID
  * @text Item
  * @type item
+ * @default 1
+ * @min 1
  *
  * @param Count
  * @text Count
@@ -122,6 +136,8 @@ var Imported = Imported || {};
  * @param WeaponID
  * @text Weapon
  * @type weapon
+ * @default 1
+ * @min 1
  *
  * @param Count
  * @text Count
@@ -134,6 +150,8 @@ var Imported = Imported || {};
  * @param ArmorID
  * @text Armor
  * @type armor
+ * @default 1
+ * @min 1
  *
  * @param Count
  * @text Count
@@ -223,11 +241,17 @@ Game_Party.prototype.multiParamInventory = function() {
 Game_Party.prototype.initInvStorage = function(id) {
   if (!this._invSlots) this._invSlots = [];
   if (!Array.isArray(this._invSlots)) this._invSlots = [];
-  if (id === undefined) this.multiParamInventory();
-  if (typeof id !== 'number') this.multiParamInventory();
-  if (isNaN(id)) this.multiParamInventory();
-  if (id < 0) this.multiParamInventory();
-  this.setInvSlot(id, this.paramInventory(id));
+  if (id === undefined) {
+    this.multiParamInventory();
+  } else if (typeof id !== 'number') {
+    this.multiParamInventory();
+  } else if (isNaN(id)) {
+    this.multiParamInventory();
+  } else if (id < 0) {
+    this.multiParamInventory();
+  } else {
+   this.setInvSlot(id, this.paramInventory(id));
+  }
 };
 
 Game_Party.prototype.getInvSlot = function(id) {

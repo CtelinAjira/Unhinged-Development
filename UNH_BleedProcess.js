@@ -170,3 +170,19 @@ Game_Action.prototype.applyBleed = function(value, target, affUser) {
   }
   return value;
 };
+
+UNH_BleedProcess.Action_executeHpDamage = Game_Action.prototype.executeHpDamage;
+Game_Action.prototype.executeHpDamage = function(target, value) {
+  if (value < 0) {
+    value = -1 * this.applyBleed(-value, target, false);
+  }
+  UNH_BleedProcess.Action_executeHpDamage.call(this, target, value);
+};
+
+UNH_BleedProcess.Action_gainDrainedHp = Game_Action.prototype.gainDrainedHp;
+Game_Action.prototype.gainDrainedHp = function(value) {
+  if (this.isDrain() && value > 0) {
+    value = this.applyBleed(value, user, true);
+  }
+  UNH_BleedProcess.Action_gainDrainedHp.call(this, value);
+};

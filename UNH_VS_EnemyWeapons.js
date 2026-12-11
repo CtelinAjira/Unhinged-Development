@@ -383,12 +383,17 @@ Game_Enemy.prototype.traitObjects = function() {
 
 UNH_VS_EnemyWeapons.Enemy_performWeaponAnimation = Game_Enemy.prototype.performWeaponAnimation;
 Game_Enemy.prototype.performWeaponAnimation = function () {
-  const defVal = UNH_VS_EnemyWeapons.Enemy_performWeaponAnimation.call(this);
-  if (this.hasNoWeapons()) return defVal;
+  if (this.hasNoWeapons()) {
+    UNH_VS_EnemyWeapons.Enemy_performWeaponAnimation.call(this);
+    return;
+  }
   const weapons = this.weapons().filter(function(weapon) {
     return !!weapon;
   });
-  if (!weapons[0]) return defVal;
+  if (!weapons[0]) {
+    UNH_VS_EnemyWeapons.Enemy_performWeaponAnimation.call(this);
+    return;
+  }
   const weaponId = weapons[0].wtypeId;
   const motion = $dataSystem.attackMotions[weaponId];
   if (motion) {

@@ -93,6 +93,10 @@ Game_BattlerBase.prototype.tempHpStates = function() {
   });
 };
 
+Game_BattlerBase.prototype.applyTempHp = function(value) {
+  return this.applyTemp(value, this.tempHpStates());
+};
+
 Game_BattlerBase.prototype.tempHp = function() {
   return this.getTemp(this.tempHpStates());
 };

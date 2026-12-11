@@ -71,13 +71,23 @@ Game_Action.prototype.unhIsAttack = function(formula) {
   return this.isAttack();
 };
 
+UNH_AltAtkCheck.Action_isAttack = Game_Action.prototype.isAttack;
+Game_Action.prototype.isAttack = function() {
+  const hasAtkForce = item.meta ? item.meta['unhIsAttack'] : false;
+  if (hasAtkForce) {
+    return true;
+  } else {
+    return UNH_AltAtkCheck.Action_isAttack.call(this);
+  }
+};
+
 Game_Action.prototype.isBasicAttack = Game_Action.prototype.isAttack;
 
 if (UNH_AltAtkCheck.isAtkEff) {
   Game_Action.prototype.isAttack = function() {
     const hasAtkNull = item.meta ? item.meta['unhNotAttack'] : false;
     if (hasAtkNull) {
-      return true;
+      return false;
     } else {
       const hasAtkEff = item.effects.some(function(effect) {
         return (effect.code === 21 && effect.dataId === 0);
