@@ -372,8 +372,8 @@ Game_BattlerBase.prototype.unhIsEnchant = function(stateId) {
   const state = $dataStates[stateId];
   const user = this;
   if (!state) return false;
-  const funcObj = ((UNH_EnchantAid.hasMiscFunc) ? (UNH_MiscFunc) : (UNH_EnchantAid));
-  if (!!funcObj.tagFuncs.State['State'][stateId]['Enchant Weapon'](user)) return true;
+  const funcObj = ((UNH_EnchantAid.hasMiscFunc) ? (UNH_MiscFunc.tagFuncs) : (UNH_EnchantAid.tagFuncs));
+  if (!!funcObj.State['State'][stateId]['Enchant Weapon'](user)) return true;
   if (!state.meta) return false;
   return !!state.meta['Enchant Weapon'];
 };
@@ -421,8 +421,8 @@ Game_Battler.prototype.addState = function(stateId) {
       this._enSpellTurns = {};
     }
     let turns = this.unhGetEnchantTurns(stateId);
-    const funcObj = ((UNH_EnchantAid.hasMiscFunc) ? (UNH_MiscFunc) : (UNH_EnchantAid));
-	const newTurn = Number(funcObj.tagFuncs.State['State'][stateId]['Enchant Weapon'](user));
+    const funcObj = ((UNH_EnchantAid.hasMiscFunc) ? (UNH_MiscFunc.tagFuncs) : (UNH_EnchantAid.tagFuncs));
+	const newTurn = Number(funcObj.State['State'][stateId]['Enchant Weapon'](user));
     if (this.unhIsOrichalcum()) {
       turns += Math.round(newTurn * 2);
     } else {
