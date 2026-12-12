@@ -103,6 +103,37 @@ Game_Party.prototype.partyAbility = function(abilityId) {
   }, 0);
 };
 
+Game_Troop.prototype.partyAbility = function(abilityId) {
+  const members = this.members().filter(enemy => enemy.isHidden());
+  return members.reduce(function(r, enemy) {
+    return r + enemy.partyAbility(abilityId);
+  }, 0);
+};
+
+Game_Troop.prototype.hasEncounterHalf = function() {
+  return this.partyAbility(0);
+};
+
+Game_Troop.prototype.hasEncounterNone = function() {
+  return this.partyAbility(1);
+};
+
+Game_Troop.prototype.hasCancelSurprise = function() {
+  return this.partyAbility(2);
+};
+
+Game_Troop.prototype.hasRaisePreemptive = function() {
+  return this.partyAbility(3);
+};
+
+Game_Troop.prototype.hasGoldDouble = function() {
+  return this.partyAbility(4);
+};
+
+Game_Troop.prototype.hasDropItemDouble = function() {
+  return this.partyAbility(5);
+};
+
 Game_Player.prototype.encounterProgressValue = function() {
   if (!!UNH_PartyAbilityStack.NewEncounterProgress) return UNH_PartyAbilityStack.NewEncounterProgressFunc();
   let value = $gameMap.isBush(this.x, this.y) ? 2 : 1;

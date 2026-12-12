@@ -324,10 +324,7 @@ UNH_MiscFunc.isSkillTagged = function(action, target, note) {
   const user = action.subject();
   if (!item) return false;
   if (!!UNH_MiscFunc.tagFuncs.Action[item.groupKey][item.id][note]) return !!UNH_MiscFunc.tagFuncs.Action[item.groupKey][item.id][note](action, target);
-  if (!item.meta) return false;
-  if (!item.meta[note]) return false;
-  if (item.meta[note] === true) return true;
-  return !!eval(item.meta[note]);
+  return false;
 };
 
 UNH_MiscFunc.isUserTagged = function(action, target, note) {
@@ -336,10 +333,7 @@ UNH_MiscFunc.isUserTagged = function(action, target, note) {
   return user.traitObjects().some(function(obj) {
     if (!obj) return false;
     if (!!UNH_MiscFunc.tagFuncs.User[obj.groupKey][obj.id][note]) return !!UNH_MiscFunc.tagFuncs.User[obj.groupKey][obj.id][note](action, target);
-    if (!obj.meta) return false;
-    if (!obj.meta[note]) return false;
-    if (obj.meta[note] === true) return true;
-    return !!eval(obj.meta[note]);
+    return false;
   });
 };
 
@@ -349,10 +343,7 @@ UNH_MiscFunc.isTargetTagged = function(action, target, note) {
   return target.traitObjects().some(function(obj) {
     if (!obj) return false;
     if (!!UNH_MiscFunc.tagFuncs.Target[obj.groupKey][obj.id][note]) return !!UNH_MiscFunc.tagFuncs.Target[obj.groupKey][obj.id][note](action, target);
-    if (!obj.meta) return false;
-    if (!obj.meta[note]) return false;
-    if (obj.meta[note] === true) return true;
-    return !!eval(obj.meta[note]);
+    return false;
   });
 };
 
@@ -360,10 +351,7 @@ UNH_MiscFunc.isStateTagged = function(user, note) {
   return user.traitObjects().some(function(obj) {
     if (!obj) return false;
     if (!!UNH_MiscFunc.tagFuncs.State[obj.groupKey][obj.id][note]) return !!UNH_MiscFunc.tagFuncs.State[obj.groupKey][obj.id][note](user);
-    if (!obj.meta) return false;
-    if (!obj.meta[note]) return false;
-    if (obj.meta[note] === true) return true;
-    return !!eval(obj.meta[note]);
+    return false;
   });
 };
 
@@ -372,12 +360,7 @@ UNH_MiscFunc.skillTagCt = function(action, target, note) {
   const user = action.subject();
   if (!item) return 0;
   if (!!UNH_MiscFunc.tagFuncs.Action[item.groupKey][item.id][note]) return Number(UNH_MiscFunc.tagFuncs.Action[item.groupKey][item.id][note](action, target));
-  if (!item.meta) return 0;
-  if (!item.meta[note]) return 0;
-  if (item.meta[note] === true) return 1;
-  const num = eval(item.meta[note]);
-  if (isNaN(num)) return 0;
-  return Number(num);
+  return 0;
 };
 
 UNH_MiscFunc.userTagCt = function(action, target, note) {
@@ -386,12 +369,7 @@ UNH_MiscFunc.userTagCt = function(action, target, note) {
   return user.traitObjects().reduce(function(r, obj) {
     if (!obj) return r;
     if (!!UNH_MiscFunc.tagFuncs.User[obj.groupKey][obj.id][note]) return r + Number(UNH_MiscFunc.tagFuncs.User[obj.groupKey][obj.id][note](action, target));
-    if (!obj.meta) return r;
-    if (!obj.meta[note]) return r;
-    if (obj.meta[note] === true) return r + 1;
-    const num = eval(obj.meta[note]);
-    if (isNaN(num)) return r;
-    return r + Number(num);
+    return r;
   }, 0);
 };
 
@@ -401,12 +379,7 @@ UNH_MiscFunc.targetTagCt = function(action, target, note) {
   return target.traitObjects().reduce(function(r, obj) {
     if (!obj) return r;
     if (!!UNH_MiscFunc.tagFuncs.Target[obj.groupKey][obj.id][note]) return r + Number(UNH_MiscFunc.tagFuncs.Target[obj.groupKey][obj.id][note](action, target));
-    if (!obj.meta) return r;
-    if (!obj.meta[note]) return r;
-    if (obj.meta[note] === true) return r + 1;
-    const num = eval(obj.meta[note]);
-    if (isNaN(num)) return r;
-    return r + Number(num);
+    return r;
   }, 0);
 };
 
@@ -415,12 +388,7 @@ UNH_MiscFunc.stateTagCt = function(user, note) {
   return user.traitObjects().reduce(function(r, obj) {
     if (!obj) return r;
     if (!!UNH_MiscFunc.tagFuncs.State[obj.groupKey][obj.id][note]) return r + Number(UNH_MiscFunc.tagFuncs.State[obj.groupKey][obj.id][note](user));
-    if (!obj.meta) return r;
-    if (!obj.meta[note]) return r;
-    if (obj.meta[note] === true) return r + 1;
-    const num = eval(obj.meta[note]);
-    if (isNaN(num)) return r;
-    return r + Number(num);
+    return r;
   }, base);
 };
 
@@ -429,12 +397,7 @@ UNH_MiscFunc.skillTagMax = function(action, target, note) {
   const user = action.subject();
   if (!item) return 0;
   if (!!UNH_MiscFunc.tagFuncs.Action[item.groupKey][item.id][note]) return Number(UNH_MiscFunc.tagFuncs.Action[item.groupKey][item.id][note](action, target));
-  if (!item.meta) return 0;
-  if (!item.meta[note]) return 0;
-  if (item.meta[note] === true) return 1;
-  const num = eval(item.meta[note]);
-  if (isNaN(num)) return 0;
-  return Number(num);
+  return 0;
 };
 
 UNH_MiscFunc.userTagMax = function(action, target, note) {
@@ -443,12 +406,7 @@ UNH_MiscFunc.userTagMax = function(action, target, note) {
   return user.traitObjects().reduce(function(r, obj) {
     if (!obj) return r;
     if (!!UNH_MiscFunc.tagFuncs.User[obj.groupKey][obj.id][note]) return Math.max(r, Number(UNH_MiscFunc.tagFuncs.User[obj.groupKey][obj.id][note](action, target)));
-    if (!obj.meta) return r;
-    if (!obj.meta[note]) return r;
-    if (obj.meta[note] === true) return r + 1;
-    const num = eval(obj.meta[note]);
-    if (isNaN(num)) return r;
-    return Math.max(r, Number(num));
+    return r;
   }, 0);
 };
 
@@ -458,12 +416,7 @@ UNH_MiscFunc.targetTagMax = function(action, target, note) {
   return target.traitObjects().reduce(function(r, obj) {
     if (!obj) return r;
     if (!!UNH_MiscFunc.tagFuncs.User[obj.groupKey][obj.id][note]) return Math.max(r, Number(UNH_MiscFunc.tagFuncs.User[obj.groupKey][obj.id][note](action, target)));
-    if (!obj.meta) return r;
-    if (!obj.meta[note]) return r;
-    if (obj.meta[note] === true) return r + 1;
-    const num = eval(obj.meta[note]);
-    if (isNaN(num)) return r;
-    return Math.max(r, Number(num));
+    return r;
   }, 0);
 };
 
@@ -472,12 +425,7 @@ UNH_MiscFunc.stateTagMax = function(user, note) {
   return user.traitObjects().reduce(function(r, obj) {
     if (!obj) return r;
     if (!!UNH_MiscFunc.tagFuncs.User[obj.groupKey][obj.id][note]) return Math.max(r, Number(UNH_MiscFunc.tagFuncs.User[obj.groupKey][obj.id][note](action, target)));
-    if (!obj.meta) return r;
-    if (!obj.meta[note]) return r;
-    if (obj.meta[note] === true) return r + 1;
-    const num = eval(obj.meta[note]);
-    if (isNaN(num)) return r;
-    return Math.max(r, Number(num));
+    return r;
   }, base);
 };
 
@@ -486,12 +434,7 @@ UNH_MiscFunc.skillTagRate = function(action, target, note) {
   const user = action.subject();
   if (!item) return 1;
   if (!!UNH_MiscFunc.tagFuncs.Action[item.groupKey][item.id][note]) return Number(UNH_MiscFunc.tagFuncs.Action[item.groupKey][item.id][note](action, target));
-  if (!item.meta) return 1;
-  if (!item.meta[note]) return 1;
-  if (item.meta[note] === true) return 1;
-  const num = eval(item.meta[note]);
-  if (isNaN(num)) return 1;
-  return Number(num);
+  return 1;
 };
 
 UNH_MiscFunc.userTagRate = function(action, target, note) {
@@ -500,12 +443,7 @@ UNH_MiscFunc.userTagRate = function(action, target, note) {
   return user.traitObjects().reduce(function(r, obj) {
     if (!obj) return r;
     if (!!UNH_MiscFunc.tagFuncs.User[obj.groupKey][obj.id][note]) return r * Number(UNH_MiscFunc.tagFuncs.User[obj.groupKey][obj.id][note](action, target));
-    if (!obj.meta) return r;
-    if (!obj.meta[note]) return r;
-    if (obj.meta[note] === true) return r;
-    const num = eval(obj.meta[note]);
-    if (isNaN(num)) return r;
-    return r * Number(num);
+    return r;
   }, 1);
 };
 
@@ -515,12 +453,7 @@ UNH_MiscFunc.targetTagRate = function(action, target, note) {
   return target.traitObjects().reduce(function(r, obj) {
     if (!obj) return r;
     if (!!UNH_MiscFunc.tagFuncs.Target[obj.groupKey][obj.id][note]) return r * Number(UNH_MiscFunc.tagFuncs.Target[obj.groupKey][obj.id][note](action, target));
-    if (!obj.meta) return r;
-    if (!obj.meta[note]) return r;
-    if (obj.meta[note] === true) return r;
-    const num = eval(obj.meta[note]);
-    if (isNaN(num)) return r;
-    return r * Number(num);
+    return r;
   }, 1);
 };
 
@@ -529,12 +462,7 @@ UNH_MiscFunc.stateTagRate = function(user, note) {
   return user.traitObjects().reduce(function(r, obj) {
     if (!obj) return r;
     if (!!UNH_MiscFunc.tagFuncs.State[obj.groupKey][obj.id][note]) return r * Number(UNH_MiscFunc.tagFuncs.State[obj.groupKey][obj.id][note](action, target));
-    if (!obj.meta) return r;
-    if (!obj.meta[note]) return r;
-    if (obj.meta[note] === true) return r;
-    const num = eval(obj.meta[note]);
-    if (isNaN(num)) return r;
-    return r * Number(num);
+    return r;
   }, base);
 };
 

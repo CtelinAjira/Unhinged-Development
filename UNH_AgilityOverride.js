@@ -61,13 +61,14 @@ Imported.UNH_AgilityOverride = true;
  * Must be a number (-1 means do not use)
  * @type number
  * @default -1
+ * @min -1
  *
  * @param MoraleEffect
  * @text Morale Effect
  * @desc Variables: escapeRatio
  * Returns: escapeRatio
  * @type note
- * @default "let avgMorale = $gameTroop.aliveMembers().reduce(function(r, member) {\n  return r + member.unhMorale();\n}, 0);\navgMorale /= $gameTroop.members().length;\nif ((Math.random() * 100) >= (200 - avgMorale)) {\n return = 0;\n} else if ((Math.random() * 100) >= (avgMorale)) {\n return = 1;\n}\nreturn escapeRatio;"
+ * @default "const avgMorale = $gameTroop.aliveMembers().reduce(function(r, member) {\n  return r + member.unhMorale();\n}, 0);\nconst troopSize = $gameTroop.members().length;\nconst baseMorale = UNH_AgilityOverride.MoraleBase || 0;\nconst adjMorale = (baseMorale * troopSize);\nreturn escapeRatio * avgMorale / Math.max(adjMorale, 1);"
  *
  * @param PreemptiveRate
  * @text ratePreemptive() Formula
