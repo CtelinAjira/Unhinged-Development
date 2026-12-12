@@ -328,6 +328,7 @@ Game_Battler.prototype.addNewState = function (stateId) {
       }
       this.removeState(reraiseState.id);
       this.unhSetReraiseProc(2, reraiseState.id);
+      return;
     } else if (armors.length > armorCt) {
       const reraiseArmor = armors[Math.randomInt(armors.length)];
       const reraiseHeal = this.unhArmorHealing(reraiseArmor);
@@ -337,6 +338,7 @@ Game_Battler.prototype.addNewState = function (stateId) {
       }
       this.unhSetArmorReraise(armorCt + 1);
       this.unhSetReraiseProc(1, reraiseArmor.id);
+      return;
     } else if (raiseCt > 0 && this.isEnemy()) {
       const reraiseHeal = this.unhSelfHealing();
       if (reraiseHeal > 0) {
@@ -345,6 +347,7 @@ Game_Battler.prototype.addNewState = function (stateId) {
       }
       this.unhSetReraiseCt(raiseCt - 1);
       this.unhSetReraiseProc(0, true);
+      return;
     }
   }
   UNH_AutoLife.Battler_addNewState.call(this, stateId);
