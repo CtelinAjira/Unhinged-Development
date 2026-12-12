@@ -274,6 +274,40 @@ Game_Battler.prototype.unhSelfHealing = function() {
   return retVal + v;
 };
 
+Game_Battler.prototype.unhSetReraiseProc = function(type, value) {
+  switch (type) {
+    case 0:
+      this._unhReraiseEnemyProc = value;
+	  break;
+    case 1:
+      this._unhReraiseArmorProc = value;
+	  break;
+    case 2:
+      this._unhReraiseStateProc = value;
+	  break;
+    default:
+      this._unhReraiseEnemyProc = value;
+      this._unhReraiseArmorProc = value;
+      this._unhReraiseStateProc = value;
+  }
+};
+
+Game_Battler.prototype.unhGetReraiseProc = function(type) {
+  switch (type) {
+    case 0:
+      return this._unhReraiseEnemyProc;
+	  break;
+    case 1:
+      return this._unhReraiseArmorProc;
+	  break;
+    case 2:
+      return this._unhReraiseStateProc;
+	  break;
+    default:
+      return !!(this._unhReraiseEnemyProc || this._unhReraiseArmorProc || this._unhReraiseEnemyProc);
+  }
+};
+
 UNH_AutoLife.Battler_addNewState = Game_Battler.prototype.addNewState;
 Game_Battler.prototype.addNewState = function (stateId) {
   if (!this.unhIsReraise()) {
@@ -293,6 +327,7 @@ Game_Battler.prototype.addNewState = function (stateId) {
         this.unhReraiseAni([this], reraiseState);
       }
       this.removeState(reraiseState.id);
+      this.unhSetReraiseProc(2, reraiseState.id);
     } else if (armors.length > armorCt) {
       const reraiseArmor = armors[Math.randomInt(armors.length)];
       const reraiseHeal = this.unhArmorHealing(reraiseArmor);
@@ -301,6 +336,7 @@ Game_Battler.prototype.addNewState = function (stateId) {
         this.unhReraiseAni([this], reraiseArmor);
       }
       this.unhSetArmorReraise(armorCt + 1);
+      this.unhSetReraiseProc(1, reraiseArmor.id);
     } else if (raiseCt > 0 && this.isEnemy()) {
       const reraiseHeal = this.unhSelfHealing();
       if (reraiseHeal > 0) {
@@ -308,6 +344,7 @@ Game_Battler.prototype.addNewState = function (stateId) {
         this.unhReraiseAni([this], this.enemy());
       }
       this.unhSetReraiseCt(raiseCt - 1);
+      this.unhSetReraiseProc(0, true);
     }
   }
   UNH_AutoLife.Battler_addNewState.call(this, stateId);
